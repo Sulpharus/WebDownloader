@@ -13,7 +13,7 @@
     <RootNamespace>WebDownloader</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>WebDownloader</Product>
     <Company>Sulpharus</Company>
     <Description>Lightweight multi-connection download manager</Description>

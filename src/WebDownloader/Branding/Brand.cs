@@ -191,6 +191,15 @@ public sealed class SplashWindow : Window
         Content = _root;
         Loaded += (_, _) => Play();
         MouseLeftButtonUp += (_, _) => Skip();
+        // Closed from outside before it finished (Alt+F4, a tool manager asking the app to quit): the user didn't
+        // want the app, so quit instead of leaving a windowless process behind.
+        Closing += (_, _) =>
+        {
+            if (_done) return;
+            _done = true;
+            _sb?.Stop(this);
+            Application.Current.Shutdown();
+        };
         KeyUp += (_, _) => Skip();
     }
 
