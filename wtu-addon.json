@@ -8,6 +8,7 @@
   "tags": ["download manager", "resume", "browser extension", "portable"],
   "keywords": ["resume broken downloads", "download faster", "parallel download", "office offline installer", "download iso"],
   "homepage": "https://github.com/Sulpharus/WebDownloader",
+  "iconUrl": "https://raw.githubusercontent.com/Sulpharus/WebDownloader/main/icon.png",
   "source": { "type": "github", "repo": "Sulpharus/WebDownloader", "assetPattern": "^WebDownloader-.*-portable\\.zip$" },
   "install": { "kind": "addon", "launch": "WebDownloader.exe", "runAsAdmin": false }
 }
