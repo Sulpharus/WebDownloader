@@ -1,0 +1,13 @@
+{
+  "id": "webdownloader",
+  "name": "WebDownloader",
+  "publisher": "Sulpharus",
+  "description": "Resumable multi-connection download manager: paste a link and close the browser. Survives dropped connections and reboots, scans pages for file links, and has a library of official Office, Windows and runtime downloads. Includes a Brave/Chrome/Edge extension.",
+  "category": "Network & Sharing",
+  "subcategory": "Downloads",
+  "tags": ["download manager", "resume", "browser extension", "portable"],
+  "keywords": ["resume broken downloads", "download faster", "parallel download", "office offline installer", "download iso"],
+  "homepage": "https://github.com/Sulpharus/WebDownloader",
+  "source": { "type": "github", "repo": "Sulpharus/WebDownloader", "assetPattern": "^WebDownloader-.*-portable\\.zip$" },
+  "install": { "kind": "addon", "launch": "WebDownloader.exe", "runAsAdmin": false }
+}

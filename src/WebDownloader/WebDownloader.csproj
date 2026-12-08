@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <!-- Footprint: no background GC thread (downloads allocate almost nothing), and tiered PGO. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>true</TieredPGO>    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>WebDownloader</AssemblyName>
+    <RootNamespace>WebDownloader</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.1.0</Version>
+    <Product>WebDownloader</Product>
+    <Company>Sulpharus</Company>
+    <Description>Lightweight multi-connection download manager</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\library.json" />
+    <!-- Loose copy for the native tray icon (LoadImage picks the exact small-icon size). -->
+    <!-- "None", not "Content": Content items are registered as WPF loose-content files and hijack the pack URI. -->
+    <None Include="Assets\app.ico" Link="app.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Native-messaging host manifest for the browser extension; the app registers it per-user on start. -->
+    <None Include="com.webdownloader.host.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WebDownloader.Core\WebDownloader.Core.csproj" />
+  </ItemGroup>
+
+</Project>

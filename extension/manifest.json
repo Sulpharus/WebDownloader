@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "WebDownloader",
+  "short_name": "WebDownloader",
+  "version": "1.0.0",
+  "description": "Send downloads to the WebDownloader app: parallel connections, auto-resume, no need to keep the tab open.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqahfUoDSgdlVSiOFvE2hIkpcOkzMcTG+aEymIy3OauBYI3PFzhBhgLB21DG5tVvxmbQStz92e2m0oNZ6+lH8/CBe/CgHudHh/oE1q0ei4cMaoNJTrn5nzt8c/gCJzdsF4wdJ4kWaHN/vgZ2h07PQQBpV/lg+uvDCZ185ocy1Ebm7az1MS2/p+YD5I3C9PFkMLATxTAuZdCg0nHtp8Sczqgb4j4RqgUgT/RODt0A6rtTZJ1QEy5r136asU7uo8rLiDLHS+jbU1fG0Q6MUfAkrLctxMCKOOb6hVTl9/gIcDDYSK5M5TGYuT/QyeDt1f1k0lNeyd/+FLNFWGxLnBFaotQIDAQAB",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "WebDownloader",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["downloads", "contextMenus", "nativeMessaging", "storage", "cookies", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "incognito": "not_allowed"
+}

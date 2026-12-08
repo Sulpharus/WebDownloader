@@ -1,0 +1,230 @@
+<Window x:Class="WebDownloader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WebDownloader" Width="1000" Height="560" MinWidth="640" MinHeight="320"
+        Icon="Assets/app.ico" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="13" AllowDrop="True"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo x:Name="Taskbar" />
+    </Window.TaskbarItemInfo>
+
+    <Window.InputBindings>
+        <KeyBinding Key="N" Modifiers="Control" Command="{x:Static ApplicationCommands.New}" />
+        <KeyBinding Key="F" Modifiers="Control" Command="{x:Static ApplicationCommands.Find}" />
+        <KeyBinding Key="L" Modifiers="Control" Command="{x:Static NavigationCommands.BrowseHome}" />
+    </Window.InputBindings>
+    <Window.CommandBindings>
+        <CommandBinding Command="{x:Static ApplicationCommands.New}" Executed="OnAdd" />
+        <CommandBinding Command="{x:Static ApplicationCommands.Find}" Executed="OnScanPage" />
+        <CommandBinding Command="{x:Static NavigationCommands.BrowseHome}" Executed="OnLibrary" />
+    </Window.CommandBindings>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <DockPanel Grid.Row="0" Margin="8,8,8,6" LastChildFill="False">
+            <Button DockPanel.Dock="Left" Style="{StaticResource AccentButton}" Padding="12,7" Click="OnAdd" ToolTip="Add download (Ctrl+N, or Ctrl+V to paste a link)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" Margin="0,0,7,0" />
+                    <TextBlock Text="Add" />
+                </StackPanel>
+            </Button>
+            <Button DockPanel.Dock="Left" Style="{StaticResource ToolButton}" Click="OnScanPage" Margin="6,0,0,0" ToolTip="Find the download links on a web page and skip the ads (Ctrl+F)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" Margin="0,0,7,0" />
+                    <TextBlock Text="Scan page" />
+                </StackPanel>
+            </Button>
+            <Button DockPanel.Dock="Left" Style="{StaticResource ToolButton}" Click="OnLibrary" ToolTip="Official downloads of Windows, Office tools, runtimes, Linux and rescue ISOs (Ctrl+L)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE8F1;" Margin="0,0,7,0" />
+                    <TextBlock Text="Library" />
+                </StackPanel>
+            </Button>
+            <Border DockPanel.Dock="Left" Width="1" Margin="6,6" Background="{StaticResource LineBrush}" />
+            <Button x:Name="ResumeButton" DockPanel.Dock="Left" Style="{StaticResource ToolButton}" Click="OnResume" ToolTip="Resume selected (Space)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE768;" Margin="0,0,7,0" />
+                    <TextBlock Text="Resume" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="PauseButton" DockPanel.Dock="Left" Style="{StaticResource ToolButton}" Click="OnPause" ToolTip="Pause selected (Space)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE769;" Margin="0,0,7,0" />
+                    <TextBlock Text="Pause" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="RemoveButton" DockPanel.Dock="Left" Style="{StaticResource ToolButton}" Click="OnRemove" ToolTip="Remove selected (Del)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" Margin="0,0,7,0" />
+                    <TextBlock Text="Remove" />
+                </StackPanel>
+            </Button>
+            <Border DockPanel.Dock="Left" Width="1" Margin="6,6" Background="{StaticResource LineBrush}" />
+            <Button DockPanel.Dock="Left" Style="{StaticResource ToolButton}" Click="OnResumeAll" ToolTip="Resume all paused downloads">
+                <TextBlock Text="Resume all" />
+            </Button>
+            <Button DockPanel.Dock="Left" Style="{StaticResource ToolButton}" Click="OnPauseAll" ToolTip="Pause every download">
+                <TextBlock Text="Pause all" />
+            </Button>
+            <Button DockPanel.Dock="Left" Style="{StaticResource ToolButton}" Click="OnClearCompleted" ToolTip="Remove finished downloads from the list (files are kept)">
+                <TextBlock Text="Clear completed" />
+            </Button>
+
+            <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Click="OnSettings" ToolTip="Settings">
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE713;" FontSize="15" />
+            </Button>
+            <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Click="OnOpenDownloads" ToolTip="Open the downloads folder">
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE838;" FontSize="15" />
+            </Button>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,10,0" VerticalAlignment="Center">
+                <RadioButton Style="{StaticResource FilterTab}" GroupName="Filter" Tag="All" Content="All" IsChecked="True" Checked="OnFilter" />
+                <RadioButton Style="{StaticResource FilterTab}" GroupName="Filter" Tag="Active" Content="Active" Checked="OnFilter" />
+                <RadioButton Style="{StaticResource FilterTab}" GroupName="Filter" Tag="Completed" Content="Completed" Checked="OnFilter" />
+                <RadioButton Style="{StaticResource FilterTab}" GroupName="Filter" Tag="Failed" Content="Failed" Checked="OnFilter" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- List -->
+        <Border Grid.Row="1" Margin="8,0,8,0" CornerRadius="6" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" ClipToBounds="True">
+            <Grid>
+                <ListView x:Name="List" SelectionMode="Extended" MouseDoubleClick="OnDoubleClick" KeyDown="OnListKeyDown"
+                          SelectionChanged="OnSelectionChanged" ContextMenuOpening="OnContextMenuOpening">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                            <Setter Property="ToolTip" Value="{Binding Tooltip}" />
+                            <Setter Property="ToolTipService.InitialShowDelay" Value="900" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ContextMenu>
+                        <ContextMenu x:Name="RowMenu">
+                            <MenuItem x:Name="MenuOpen" Header="Open file" Click="OnOpenFile" InputGestureText="Enter" />
+                            <MenuItem Header="Show in folder" Click="OnReveal" />
+                            <Separator Style="{StaticResource MenuSeparator}" />
+                            <MenuItem x:Name="MenuResume" Header="Resume" Click="OnResume" />
+                            <MenuItem x:Name="MenuPause" Header="Pause" Click="OnPause" />
+                            <MenuItem x:Name="MenuRestart" Header="Restart from zero" Click="OnRestart" />
+                            <MenuItem x:Name="MenuUpdateUrl" Header="Update URL…" Click="OnUpdateUrl" />
+                            <Separator Style="{StaticResource MenuSeparator}" />
+                            <MenuItem Header="Copy link" Click="OnCopyUrl" />
+                            <Separator Style="{StaticResource MenuSeparator}" />
+                            <MenuItem Header="Remove" Click="OnRemove" InputGestureText="Del" />
+                        </ContextMenu>
+                    </ListView.ContextMenu>
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Name" Width="330">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" Margin="2,0,0,0" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Size" Width="150">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding SizeText}" Foreground="{StaticResource TextDimBrush}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Progress" Width="150">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Grid Width="134">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="46" />
+                                            </Grid.ColumnDefinitions>
+                                            <ProgressBar x:Name="Bar" Value="{Binding Progress, Mode=OneWay}" IsIndeterminate="{Binding IsIndeterminate, Mode=OneWay}" Maximum="100" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding ProgressText}" Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Right" FontSize="12" />
+                                        </Grid>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding State}" Value="Completed">
+                                                <Setter TargetName="Bar" Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding State}" Value="Failed">
+                                                <Setter TargetName="Bar" Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding State}" Value="Paused">
+                                                <Setter TargetName="Bar" Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding State}" Value="Waiting">
+                                                <Setter TargetName="Bar" Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Speed" Width="90">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding SpeedText}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="ETA" Width="70">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding EtaText}" Foreground="{StaticResource TextDimBrush}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Conn." Width="50">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding ConnectionsText}" Foreground="{StaticResource TextDimBrush}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Status" Width="220">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="St" Text="{Binding StatusText}" TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextDimBrush}" />
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding State}" Value="Downloading">
+                                                <Setter TargetName="St" Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding State}" Value="Completed">
+                                                <Setter TargetName="St" Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding State}" Value="Failed">
+                                                <Setter TargetName="St" Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding State}" Value="Paused">
+                                                <Setter TargetName="St" Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding State}" Value="Waiting">
+                                                <Setter TargetName="St" Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <!-- Empty state -->
+                <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE896;" FontSize="40" Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center" Margin="0,0,0,12" />
+                    <TextBlock Text="No downloads yet" FontSize="16" HorizontalAlignment="Center" />
+                    <TextBlock Text="Press Ctrl+V to paste a link, drop one here, or click Add." Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Status bar -->
+        <DockPanel Grid.Row="2" Margin="14,6,14,8">
+            <TextBlock x:Name="LimitText" DockPanel.Dock="Right" Foreground="{StaticResource TextDimBrush}" />
+            <TextBlock x:Name="StatusText" Foreground="{StaticResource TextDimBrush}" />
+        </DockPanel>
+    </Grid>
+</Window>

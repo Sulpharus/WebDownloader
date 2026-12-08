@@ -1,0 +1,60 @@
+<Window x:Class="WebDownloader.Views.AddDownloadWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add download" Width="620" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="True" Icon="/Assets/app.ico"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <StackPanel Margin="18,16,18,16">
+        <TextBlock Style="{StaticResource Label}" Text="Links (one per line)" />
+        <TextBox x:Name="UrlsBox" Height="96" AcceptsReturn="True" TextWrapping="NoWrap"
+                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextChanged="OnUrlsChanged" />
+
+        <TextBlock Style="{StaticResource Label}" Text="Save to" Margin="0,14,0,4" />
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Browse…" Margin="8,0,0,0" Click="OnBrowse" />
+            <TextBox x:Name="DirBox" />
+        </DockPanel>
+
+        <Grid Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="18" />
+                <ColumnDefinition Width="210" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Style="{StaticResource Label}" Text="File name" />
+                <TextBox x:Name="NameBox" ToolTip="Leave empty to use the name the server sends" />
+                <TextBlock x:Name="NameHint" Style="{StaticResource Hint}" Text="Leave empty to use the server's file name." Margin="0,4,0,0" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <DockPanel Margin="0,0,0,4">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding Value, ElementName=ConnSlider}" Foreground="{StaticResource TextBrush}" />
+                    <TextBlock Text="Connections" Foreground="{StaticResource TextDimBrush}" />
+                </DockPanel>
+                <Slider x:Name="ConnSlider" Minimum="1" Maximum="32" Value="8" />
+                <TextBlock Style="{StaticResource Hint}" Text="Parallel streams per file (used when the server supports it)." Margin="0,4,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <CheckBox x:Name="AdvancedToggle" Content="Advanced options" Margin="0,14,0,0" Checked="OnAdvancedToggled" Unchecked="OnAdvancedToggled" />
+        <StackPanel x:Name="AdvancedPanel" Visibility="Collapsed" Margin="0,10,0,0">
+            <TextBlock Style="{StaticResource Label}" Text="Referer (some servers require the page the link came from)" />
+            <TextBox x:Name="RefererBox" />
+            <TextBlock Style="{StaticResource Label}" Text="Cookie header (for downloads that need your browser session)" Margin="0,10,0,4" />
+            <TextBox x:Name="CookieBox" />
+            <TextBlock Style="{StaticResource Label}" Text="Expected SHA-256 (verified after download)" Margin="0,10,0,4" />
+            <TextBox x:Name="ShaBox" FontFamily="Consolas" />
+        </StackPanel>
+
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed" />
+
+        <DockPanel Margin="0,18,0,0">
+            <CheckBox x:Name="StartBox" Content="Start immediately" IsChecked="True" VerticalAlignment="Center" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" IsCancel="True" MinWidth="90" />
+                <Button x:Name="OkButton" Content="Download" IsDefault="True" Style="{StaticResource AccentButton}" MinWidth="110" Margin="8,0,0,0" Click="OnOk" />
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</Window>

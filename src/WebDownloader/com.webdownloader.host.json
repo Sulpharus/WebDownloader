@@ -1,0 +1,7 @@
+{
+  "name": "com.webdownloader.host",
+  "description": "WebDownloader native messaging host",
+  "path": "WebDownloader.exe",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://dnnccllobkeiadaejjbbpncnbnagocaf/"]
+}

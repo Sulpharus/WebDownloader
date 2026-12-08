@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WebDownloader</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" width="20" height="20" alt="">
+    <h1>WebDownloader</h1>
+    <span id="status" class="status">Checking…</span>
+  </header>
+
+  <p id="error" class="error" hidden></p>
+
+  <label class="row switch">
+    <span>
+      <strong>Take over downloads</strong>
+      <small>Browser downloads go to the app instead</small>
+    </span>
+    <input type="checkbox" id="intercept">
+  </label>
+
+  <label class="row switch">
+    <span>
+      <strong>Ask before adding</strong>
+      <small>Choose the folder and connections each time</small>
+    </span>
+    <input type="checkbox" id="ask">
+  </label>
+
+  <label class="row">
+    <span>
+      <strong>Only files larger than</strong>
+      <small>Smaller downloads stay in the browser</small>
+    </span>
+    <span class="size"><input type="number" id="minSizeMB" min="0" max="10000" step="1"> MB</span>
+  </label>
+
+  <label class="block">
+    <strong>Never take over on these sites</strong>
+    <small>One site per line, e.g. <code>drive.google.com</code></small>
+    <textarea id="skipSites" rows="3" spellcheck="false"></textarea>
+  </label>
+
+  <footer>
+    Right-click a link: <em>Download with WebDownloader</em>. Right-click the page: <em>Find all downloads</em>.
+  </footer>
+</body>
+</html>

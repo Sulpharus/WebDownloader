@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Single source of truth for every colour in the app. -->
+    <Color x:Key="BgColor">#FF1B1C1F</Color>
+    <Color x:Key="SurfaceColor">#FF232528</Color>
+    <Color x:Key="SurfaceHiColor">#FF2D2F34</Color>
+    <Color x:Key="BorderColor">#FF3A3D43</Color>
+    <Color x:Key="TextColor">#FFE8E9EB</Color>
+    <Color x:Key="TextDimColor">#FF979BA3</Color>
+    <Color x:Key="AccentColor">#FF3D8BFD</Color>
+    <Color x:Key="SelectionColor">#FF263E62</Color>
+    <Color x:Key="SuccessColor">#FF3FB950</Color>
+    <Color x:Key="WarningColor">#FFD29922</Color>
+    <Color x:Key="DangerColor">#FFF85149</Color>
+
+    <SolidColorBrush x:Key="BgBrush" Color="{StaticResource BgColor}" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="SurfaceHiBrush" Color="{StaticResource SurfaceHiColor}" />
+    <SolidColorBrush x:Key="LineBrush" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}" />
+    <SolidColorBrush x:Key="TextDimBrush" Color="{StaticResource TextDimColor}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="SelectionBrush" Color="{StaticResource SelectionColor}" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+    <SolidColorBrush x:Key="HoverOverlayBrush" Color="#16FFFFFF" />
+    <SolidColorBrush x:Key="PressedOverlayBrush" Color="#26FFFFFF" />
+    <SolidColorBrush x:Key="RowLineBrush" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="ThumbBrush" Color="#FF4A4D55" />
+    <SolidColorBrush x:Key="TrackBrush" Color="#FF383B41" />
+
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+</ResourceDictionary>

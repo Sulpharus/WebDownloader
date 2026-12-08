@@ -1,0 +1,108 @@
+<Window x:Class="WebDownloader.Views.ScanWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Find downloads on a page" Width="860" Height="560" MinWidth="560" MinHeight="320"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Icon="/Assets/app.ico"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <Grid Margin="14,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Address -->
+        <DockPanel Grid.Row="0">
+            <Button x:Name="BackButton" DockPanel.Dock="Left" Style="{StaticResource ToolButton}" Click="OnBack" IsEnabled="False" ToolTip="Back to the previous page (Alt+Left)" Margin="0,0,6,0">
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE72B;" />
+            </Button>
+            <Button x:Name="ScanButton" DockPanel.Dock="Right" Style="{StaticResource AccentButton}" Click="OnScan" IsDefault="True" MinWidth="90" Margin="6,0,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" Margin="0,0,7,0" />
+                    <TextBlock x:Name="ScanButtonText" Text="Scan" />
+                </StackPanel>
+            </Button>
+            <TextBox x:Name="UrlBox" VerticalContentAlignment="Center" ToolTip="Page with download links (web page, GitHub release, file directory…)" />
+        </DockPanel>
+
+        <!-- Filters -->
+        <DockPanel Grid.Row="1" Margin="0,10,0,8" LastChildFill="False">
+            <TextBox x:Name="FilterBox" DockPanel.Dock="Left" Width="220" TextChanged="OnFilterChanged" ToolTip="Filter by name or link (e.g. x64, .iso)" />
+            <CheckBox x:Name="AllLinksBox" DockPanel.Dock="Left" Content="Show all links" Margin="12,0,0,0" VerticalAlignment="Center"
+                      Checked="OnFilterChanged" Unchecked="OnFilterChanged"
+                      ToolTip="Also show links that don't look like files — double-click one to scan that page" />
+            <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Click="OnSelectNone" Content="Select none" />
+            <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Click="OnSelectAll" Content="Select all shown" />
+        </DockPanel>
+
+        <!-- Results -->
+        <Border Grid.Row="2" CornerRadius="6" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" ClipToBounds="True">
+            <Grid>
+                <ListView x:Name="List" SelectionMode="Extended" MouseDoubleClick="OnDoubleClick" KeyDown="OnListKeyDown">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                            <Setter Property="ToolTip" Value="{Binding Url}" />
+                            <Setter Property="ToolTipService.InitialShowDelay" Value="700" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Width="34">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" Focusable="False" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Name" Width="330">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="N" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsFile}" Value="False">
+                                                <Setter TargetName="N" Property="Foreground" Value="{StaticResource TextDimBrush}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Type" Width="70">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TypeText}" Foreground="{StaticResource TextDimBrush}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Size" Width="90">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding SizeText}" Foreground="{StaticResource TextDimBrush}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Source" Width="280">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Source}" TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextDimBrush}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+                <TextBlock x:Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="30"
+                           Foreground="{StaticResource TextDimBrush}" IsHitTestVisible="False"
+                           Text="Paste the link of a download page and press Scan.&#x0a;WebDownloader reads the page itself — no ads, no scripts, no waiting timers." />
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <DockPanel Grid.Row="3" Margin="0,12,0,0">
+            <Button DockPanel.Dock="Right" Content="Close" IsCancel="True" MinWidth="90" Margin="8,0,0,0" />
+            <Button x:Name="DownloadButton" DockPanel.Dock="Right" Style="{StaticResource AccentButton}" Click="OnDownload" IsEnabled="False" MinWidth="150" Content="Download selected" />
+            <TextBlock x:Name="StatusText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextDimBrush}" />
+        </DockPanel>
+    </Grid>
+</Window>
