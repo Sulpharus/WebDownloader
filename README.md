@@ -94,3 +94,7 @@ HTTP/HTTPS only (no FTP, torrents, or streaming-site video extraction). Without 
 ## Privacy
 
 The download list (`downloads.json` in the data folder) keeps each download's URL and, for downloads handed over by the extension, the cookies and referer needed to resume it, in plain text. Remove finished downloads you don't want kept. The extension needs access to all sites and their cookies to take over downloads; it only talks to this app on your PC.
+
+## Licence
+
+[PolyForm Noncommercial 1.0.0](LICENSE): free to use, share and modify for personal, educational and other noncommercial purposes. Commercial use is not covered; ask for permission first.
